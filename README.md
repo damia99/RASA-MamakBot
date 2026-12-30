@@ -1,4 +1,4 @@
-# MamakBot V2 – Local Food Ordering Chatbot
+# MamakBot – Local Food Ordering Chatbot
 
 ## 1. Project Information
 
