@@ -1,0 +1,60 @@
+
+{
+  "food": {
+    "nasi lemak": 4.00,
+    "nasi lemak ayam": 8.00,
+    "roti canai": 1.50,
+    "roti telur": 3.00,
+    "mee goreng mamak": 6.00,
+    "maggi goreng": 6.50,
+    "nasi goreng": 5.00,
+    "nasi goreng kampung": 7.00,
+    "nasi goreng ayam": 8.00,
+    "nasi kandar ayam": 9.00
+  },
+  "drinks": {
+    "teh tarik": 2.00,
+    "teh ais": 2.50,
+    "milo ais": 3.50,
+    "kopi o": 1.80,
+    "sirap bandung": 3.00,
+    "limau ais": 2.50,
+    "teh o ais": 2.00,
+    "air kosong": 0.50
+  },
+  "aliases": {
+    "nasi lemak biasa": "nasi lemak",
+    "roti kosong": "roti canai",
+    "mee goreng": "mee goreng mamak",
+    "mi goreng": "mee goreng mamak",
+    "maggi mee goreng": "maggi goreng",
+    "fried rice": "nasi goreng",
+    "kampung fried rice": "nasi goreng kampung",
+    "chicken fried rice": "nasi goreng ayam",
+    "iced tea": "teh ais",
+    "iced milo": "milo ais",
+    "plain water": "air kosong"
+  },
+  "customization": {
+    "spice_levels": [
+      "no spicy",
+      "mild",
+      "normal",
+      "extra spicy"
+    ],
+    "sugar_levels": [
+      "no sugar",
+      "less sugar",
+      "normal",
+      "extra sugar"
+    ]
+  },
+  "delivery": {
+    "fee": 3.00,
+    "estimated_time": "30-45 minutes"
+  },
+  "pickup": {
+    "fee": 0.00,
+    "estimated_time": "15-20 minutes"
+  }
+}

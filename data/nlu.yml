@@ -1,0 +1,652 @@
+
+version: "3.1"
+
+nlu:
+
+
+- intent: add_item
+  examples: |
+    - Tambah [roti canai](food_item) [dua](quantity)
+    - tambah [roti telur](food_item) [satu](quantity) lagi boss
+    - add [nasi lemak ayam](food_item) [satu](quantity) lagi
+    - saya nak [nasi lemak ayam](food_item) lagi
+    - saya nak tambah [satu](quantity) [roti canai](food_item)
+    - sebelum bayar tambah [teh tarik](drink_item) [satu](drink_quantity)
+    - tunggu dulu, tambah [dua](quantity) [roti telur](food_item)
+    - boleh tambah lagi [nasi lemak](food_item)?
+    - nak tambah makanan lagi
+    - saya terlupa nak tambah [milo ais](drink_item)
+    - tambah [roti canai](food_item) dan [teh ais](drink_item) sekali
+    - add [roti canai](food_item) [two](quantity)
+    - tambah [nasi lemak](food_item) [satu](quantity) [kurang pedas]{"entity":"spice_level","value":"mild"}
+    - also [teh tarik](drink_item) [dua](drink_quantity) [kurang manis]{"entity":"sugar_level","value":"less sugar"}
+    - add [two](quantity) [roti canai](food_item) [mild](spice_level) please
+    - also [nasi goreng](food_item)
+    - add [roti canai](food_item)
+    - I also want [nasi lemak](food_item)
+    - add another [teh tarik](drink_item)
+    - can I add [milo ais](drink_item)
+    - add [2](quantity) [roti telur](food_item)
+    - also give me [mee goreng mamak](food_item)
+    - I want another [nasi goreng ayam](food_item)
+    - add [2](drink_quantity) [teh ais](drink_item)
+    - plus [maggi goreng](food_item)
+    - tambah [nasi goreng kampung](food_item)
+    - tambah lagi [teh tarik](drink_item)
+    - and also [air kosong](drink_item)
+    - add something else
+    - I want to order more
+
+- intent: remove_item
+  examples: |
+    - remove [nasi lemak](food_item)
+    - remove [teh tarik](drink_item)
+    - take out [roti canai](food_item)
+    - delete [nasi goreng](food_item) from my cart
+    - I don't want [milo ais](drink_item) anymore
+    - remove [mee goreng mamak](food_item)
+    - cancel only the [roti telur](food_item)
+    - remove my [kopi o](drink_item)
+    - take away [maggi goreng](food_item) from my order
+    - drop the [nasi goreng ayam](food_item)
+    - buang [nasi lemak](food_item)
+    - tak nak [teh ais](drink_item)
+    - remove an item
+    - delete an item from my order
+    - remove [air kosong](drink_item)
+
+- intent: finish_order
+  examples: |
+    - tak nak tambah lagi
+    - saya tidak mahu tambah item lain
+    - tak mahu tambah makanan lagi
+    - tiada tambahan untuk pesanan ini
+    - sudah selesai, tak perlu tambah lagi
+    - cukup, saya tak nak order lagi
+    - jangan tambah apa-apa lagi
+    - tak ada tambahan lagi
+    - no need to add anything else
+    - I don't want to add more food
+    - Itu sahaja pesanan saya
+    - itu sahaja untuk pesanan ini
+    - saya dah habis pesan makanan
+    - tak mahu tambah lagi, teruskan checkout
+    - cukup semua, nak bayar sekarang
+    - selesai pesanan saya
+    - teruskan ke pembayaran
+    - boleh teruskan pesanan ini
+    - That's all for now.
+    - That's all for today.
+    - That's everything.
+    - Nothing else, thank you.
+    - No more items.
+    - I'm done ordering.
+    - Proceed to checkout.
+    - Itu sahaja.
+    - Itu saja pesanan saya.
+    - Dah cukup.
+    - Tak nak tambah apa-apa.
+    - Itu je boss.
+    - Okay boss, cukup dah.
+    - Done order boss.
+    - Itu je, checkout please.
+
+- intent: greet
+  examples: |
+    - hi
+    - hello
+    - hey
+    - good morning
+    - good afternoon
+    - good evening
+    - hi there
+    - hello there
+    - hey MamakBot
+    - assalamualaikum
+    - salam
+    - hai
+
+- intent: goodbye
+  examples: |
+    - bye
+    - goodbye
+    - see you later
+    - see you
+    - take care
+    - bye bye
+    - talk to you later
+    - thank you goodbye
+    - have a nice day
+    - jumpa lagi
+    - thanks bye
+
+- intent: affirm
+  examples: |
+    - Ya, saya nak sahkan pesanan
+    - ya sahkan pesanan saya
+    - saya setuju dengan pesanan ini
+    - betul, teruskan pesanan saya
+    - semua betul, saya sahkan
+    - sahkan sekarang
+    - ya saya setuju
+    - sah pesanan ini boss
+    - boleh, confirm pesanan saya
+    - ya
+    - yes
+    - yeah
+    - correct
+    - confirm
+    - sure
+    - absolutely
+    - okay
+    - proceed
+    - sounds good
+    - confirm my order
+    - betul
+    - boleh
+
+- intent: deny
+  examples: |
+    - no
+    - nope
+    - not really
+    - not now
+    - no thanks
+    - I don't want that
+    - not yet
+    - don't confirm
+    - no thank you
+    - I changed my mind
+    - tak nak
+    - tidak
+
+- intent: view_menu
+  examples: |
+    - Assalamualaikum, boleh tengok menu?
+    - Salam, ada menu?
+    - Boss, boleh tengok menu?
+    - salam boss, nak tengok senarai makanan
+    - assalamualaikum, tunjukkan menu makanan
+    - hai, boleh saya lihat menu minuman?
+    - selamat petang, ada menu untuk saya?
+    - boleh tunjuk menu hari ini?
+    - saya nak lihat senarai makanan dan minuman
+    - boss, apa makanan yang ada?
+    - selamat pagi, nak tengok menu dulu
+    - menu
+    - show meenu
+    - shw me the menu
+    - can i see ur menu
+    - show me the menu
+    - what food do you have
+    - what can I order
+    - can I see the menu
+    - what drinks are available
+    - show me your food list
+    - list all beverages
+    - what do you serve
+    - what is available today
+    - menu please
+    - ada menu tak
+    - nak tengok menu
+
+    
+- intent: order_food
+  examples: |
+    - [two](quantity) [roti canai](food_item)
+    - [roti canai](food_item) [two](quantity)
+    - [nasi goreng](food_item) [1](quantity)
+    - [nasi lemak](food_item) [satu](quantity)
+    - nak [nasi lemak](food_item) [dua](quantity) [pedas sikit]{"entity":"spice_level","value":"mild"}
+    - [nasi goreng](food_item) [one](quantity) [less spicy]{"entity":"spice_level","value":"mild"} please
+    - I want [nasi lemak](food_item)
+    - can I order [roti canai](food_item)
+    - give me [2](quantity) [roti telur](food_item)
+    - I would like [nasi lemak ayam](food_item)
+    - order [mee goreng mamak](food_item)
+    - get me [3](quantity) [maggi goreng](food_item)
+    - I want [nasi goreng kampung](food_item)
+    - can I have [nasi kandar ayam](food_item)
+    - I want [nasi goreng](food_item)
+    - give me [2](quantity) [nasi goreng ayam](food_item)
+    - nak [nasi lemak ayam](food_item)
+    - i wan [nasi lemakkk]{"entity":"food_item","value":"nasi lemak"}
+    - gimme [roti cnai]{"entity":"food_item","value":"roti canai"}
+    - i wnt [mee gorng mamak]{"entity":"food_item","value":"mee goreng mamak"}
+    - I want [fried rice]{"entity":"food_item","value":"nasi goreng"}
+
+- intent: order_drink
+  examples: |
+    - [teh tarik](drink_item) [two](drink_quantity)
+    - nak [milo ais](drink_item) [satu](drink_quantity) [kurang manis]{"entity":"sugar_level","value":"less sugar"}
+    - I want [teh tarik](drink_item)
+    - can I get [milo ais](drink_item)
+    - give me [2](drink_quantity) [teh ais](drink_item)
+    - order [kopi o](drink_item)
+    - I would like [sirap bandung](drink_item)
+    - can I have [limau ais](drink_item)
+    - get me [3](drink_quantity) [teh tarik](drink_item)
+    - I want [milo ais](drink_item) with [less sugar](sugar_level)
+    - I want [teh o ais](drink_item)
+    - give me [air kosong](drink_item)
+    - nak [teh tarik](drink_item)
+    - i wan [teh trk]{"entity":"drink_item","value":"teh tarik"}
+    - gimme [mlo ais]{"entity":"drink_item","value":"milo ais"}
+    - i wnt [kopi ooo]{"entity":"drink_item","value":"kopi o"}
+    - can I have [plain water]{"entity":"drink_item","value":"air kosong"}
+
+
+
+- intent: order_food_and_drink
+  examples: |
+    - [roti canai](food_item) [two](quantity) and [teh tarik](drink_item) [one](drink_quantity)
+    - [two](quantity) [nasi lemak](food_item) [mild](spice_level) and [teh tarik](drink_item) [dua](drink_quantity) [less sugar](sugar_level)
+    - nak [nasi goreng](food_item) [satu](quantity) [kurang pedas]{"entity":"spice_level","value":"mild"} dan [dua](drink_quantity) [teh ais](drink_item)
+    - I want [nasi lemak](food_item) and [teh tarik](drink_item)
+    - give me [roti canai](food_item) with [milo ais](drink_item)
+    - order [mee goreng mamak](food_item) and [teh ais](drink_item)
+    - I want [2](quantity) [roti telur](food_item) and [1](drink_quantity) [kopi o](drink_item)
+    - can I have [nasi lemak ayam](food_item) with [limau ais](drink_item)
+    - get me [maggi goreng](food_item) and [sirap bandung](drink_item)
+    - I want [nasi goreng](food_item) and [teh o ais](drink_item)
+    - order [nasi goreng ayam](food_item) with [air kosong](drink_item)
+    - give me [3](quantity) [roti canai](food_item) and [2](drink_quantity) [teh tarik](drink_item)
+    - I want [mee goreng mamak](food_item) with [kopi o](drink_item)
+    - nak [nasi lemak](food_item) dengan [teh ais](drink_item)
+    - pesan [roti telur](food_item) dan [limau ais](drink_item)
+    - i wan [nasi gorng]{"entity":"food_item","value":"nasi goreng"} and [teh trk]{"entity":"drink_item","value":"teh tarik"}
+    - give me [2](quantity) [nasi goreng kampung](food_item) and [2](drink_quantity) [milo ais](drink_item)
+    - [nasi lemak ayam](food_item) plus [teh tarik](drink_item)
+
+- intent: customize_order
+  examples: |
+    - Sambal [extra pedas]{"entity":"spice_level","value":"extra spicy"} ya
+    - [pedas lebih sikit]{"entity":"spice_level","value":"extra spicy"} boss
+    - [kurang pedas]{"entity":"spice_level","value":"mild"} ya
+    - [tak nak pedas langsung]{"entity":"spice_level","value":"no spicy"}
+    - biasa je boss
+    - sambal [lebih pedas]{"entity":"spice_level","value":"extra spicy"} please
+    - kuah [tak mahu pedas]{"entity":"spice_level","value":"no spicy"} ya
+    - buat [extra pedas]{"entity":"spice_level","value":"extra spicy"} boss
+    - [jangan pedas]{"entity":"spice_level","value":"no spicy"} ya
+    - [tak pedas langsung]{"entity":"spice_level","value":"no spicy"} please
+    - [lebih pedas sikit]{"entity":"spice_level","value":"extra spicy"} lah
+    - [tanpa pedas]{"entity":"spice_level","value":"no spicy"} untuk makanan saya
+    - biasa sahaja
+    - biasa je
+    - macam biasa
+    - normal sahaja
+    - biasa saja lah
+    - buat macam biasa
+    - seperti biasa boss
+    - saya nak biasa sahaja
+    - buatkan normal je
+    - makanan saya [biasa]{"entity":"spice_level","value":"normal"} sahaja
+    - minuman [macam biasa]{"entity":"sugar_level","value":"normal"}
+    - [normal](sugar_level) sahaja untuk minuman
+    - [biasa]{"entity":"spice_level","value":"normal"} je untuk makanan
+    - make it [less spicy]{"entity":"spice_level","value":"mild"}
+    - [less spicy]{"entity":"spice_level","value":"mild"}
+    - [a little spicy]{"entity":"spice_level","value":"mild"}
+    - [kurang pedas]{"entity":"spice_level","value":"mild"}
+    - [pedas sikit]{"entity":"spice_level","value":"mild"}
+    - [mild](spice_level) please
+    - [kurang pedas]{"entity":"spice_level","value":"mild"} lah
+    - change my [nasi lemak ayam](food_item) to [mild](spice_level) please
+    - make my [nasi lemak](food_item) [less spicy]{"entity":"spice_level","value":"mild"}
+    - update [roti canai](food_item) to [normal](spice_level)
+    - ubah [nasi goreng](food_item) jadi [kurang pedas]{"entity":"spice_level","value":"mild"}
+    - tukar [nasi lemak ayam](food_item) [pedas sikit]{"entity":"spice_level","value":"mild"} lah
+    - change my [teh tarik](drink_item) to [less sugar](sugar_level) please
+    - [milo ais](drink_item) tu [kurang manis]{"entity":"sugar_level","value":"less sugar"} please
+    - change my food to [mild](spice_level)
+    - [les suger]{"entity":"sugar_level","value":"less sugar"}
+    - [extra spcy]{"entity":"spice_level","value":"extra spicy"}
+    - [kurang mnis]{"entity":"sugar_level","value":"less sugar"}
+    - make it [mild](spice_level)
+    - I want it [extra spicy](spice_level)
+    - make it [not spicy]{"entity":"spice_level","value":"no spicy"}
+    - [normal](spice_level) spice please
+    - make it [less sugar](sugar_level)
+    - [no sugar](sugar_level) please
+    - I want [extra sugar](sugar_level)
+    - [normal](sugar_level) sweetness
+    - make my food [mild](spice_level)
+    - make my drink [less sugar](sugar_level)
+    - [kurang manis]{"entity":"sugar_level","value":"less sugar"}
+    - [tak pedas]{"entity":"spice_level","value":"no spicy"}
+
+- intent: check_price
+  examples: |
+    - [Nasi lemak ayam](food_item) berapa ya?
+    - [roti canai](food_item) berapa boss?
+    - [teh tarik](drink_item) berapa harga dia?
+    - [nasi goreng](food_item) harga berapa?
+    - [roti telur](food_item) berapa ringgit satu?
+    - [milo ais](drink_item) how much ah?
+    - [mee goreng mamak](food_item) berapa ya boss?
+    - [nasi kandar ayam](food_item) harga berapa satu bungkus?
+    - [sirap bandung](drink_item) berapa RM?
+    - [nasi lemak](food_item) berapa harga sepinggan?
+    - boss [maggi goreng](food_item) how much?
+    - [teh ais](drink_item) berapa satu gelas?
+    - [nasi goreng kampung](food_item) mahal tak?
+    - nak tahu harga [nasi lemak ayam](food_item) dulu
+    - [kopi o](drink_item) price berapa boss?
+    - [air kosong](drink_item) berapa sen?
+    - how mch is [roti canai](food_item)
+    - wat is the price of [teh tarik](drink_item)
+    - how muchh for [nasi lemak](food_item)
+    - how much is [nasi lemak](food_item)
+    - what is the price of [roti canai](food_item)
+    - how much does [mee goreng mamak](food_item) cost
+    - tell me the price of [nasi lemak ayam](food_item)
+    - how much is [teh tarik](drink_item)
+    - what does [milo ais](drink_item) cost
+    - price of [roti telur](food_item)
+    - how much for [maggi goreng](food_item)
+    - what is the price of [sirap bandung](drink_item)
+    - how much is [limau ais](drink_item)
+    - berapa harga [nasi kandar ayam](food_item)
+    - harga [kopi o](drink_item) berapa
+
+- intent: check_delivery
+  examples: |
+    - how long does delivery take
+    - when will my food arrive
+    - what is the delivery time
+    - how much is the delivery fee
+    - do you deliver food
+    - how long will I have to wait
+    - how long for pickup
+    - when can I collect my food
+    - is delivery available
+    - what is the estimated arrival time
+    - berapa lama delivery
+    - bila makanan sampai
+
+- intent: check_order
+  examples: |
+    - show my order
+    - what did I order
+    - check my order
+    - show my order summary
+    - how much is my total
+    - what is my total bill
+    - review my order
+    - list my current order
+    - can I see my order details
+    - calculate my total
+    - berapa jumlah semua
+    - semak pesanan saya
+
+- intent: cancel_order
+  examples: |
+    - cancel my order
+    - I want to cancel
+    - cancel everything
+    - stop my order
+    - remove my order
+    - please cancel it
+    - forget my order
+    - I don't want to order anymore
+    - cancel my food order
+    - cancel the whole order
+    - batalkan pesanan
+    - nak cancel order
+
+- intent: inform
+  examples: |
+    - Saya nak [penghantaran]{"entity":"order_type","value":"delivery"} ke rumah
+    - Nak [penghantaran]{"entity":"order_type","value":"delivery"}
+    - minta [hantar]{"entity":"order_type","value":"delivery"} makanan ke rumah saya
+    - saya pilih [penghantaran]{"entity":"order_type","value":"delivery"}
+    - tolong [hantarkan]{"entity":"order_type","value":"delivery"} pesanan saya ke rumah
+    - nak [delivery](order_type) ke rumah lah
+    - Alamat saya [No. 8, Jalan Melati 2, Taman Melati, 53100 Kuala Lumpur](location)
+    - Alamat saya ialah [12A, Jalan Meranti 3/7, Seksyen 3, 40000 Shah Alam, Selangor](location)
+    - alamat saya: [Blok B, Unit 3-12, Pangsapuri Seri Indah, 43000 Kajang](location)
+    - hantar ke [No 25, Jalan Kenanga, Taman Universiti, 43400 Serdang, Selangor](location)
+    - [Lot 73, Kampung Sungai Merab, 43000 Kajang, Selangor](location)
+    - [one](quantity) only
+    - [two](quantity) only
+    - just [one](quantity)
+    - I want [two](quantity)
+    - [satu](quantity) je
+    - [dua](quantity) sahaja
+    - nak [dua](quantity) je
+    - [two](quantity) only lah
+    - just [one](quantity) please
+    - [100](quantity)
+    - [deli]{"entity":"order_type","value":"delivery"}
+    - [delivry]{"entity":"order_type","value":"delivery"}
+    - [self pikup]{"entity":"order_type","value":"pickup"}
+    - [dellivery]{"entity":"order_type","value":"delivery"}
+    - [1](quantity)
+    - [2](quantity) portions
+    - [three](quantity) please
+    - [5](quantity)
+    - [delivery](order_type)
+    - [self-pickup]{"entity":"order_type","value":"pickup"}
+    - I prefer [pickup](order_type)
+    - [pick up]{"entity":"order_type","value":"pickup"}
+    - I'll [pick up]{"entity":"order_type","value":"pickup"} the order myself
+    - I’ll [pick up]{"entity":"order_type","value":"pickup"} the order myself
+    - I'll [collect]{"entity":"order_type","value":"pickup"} it myself
+    - I’ll [collect]{"entity":"order_type","value":"pickup"} it myself
+    - I would like to [collect]{"entity":"order_type","value":"pickup"} my order
+    - [collection]{"entity":"order_type","value":"pickup"} please
+    - saya [ambil sendiri]{"entity":"order_type","value":"pickup"}
+    - nanti saya [collect]{"entity":"order_type","value":"pickup"}
+    - saya [datang ambil]{"entity":"order_type","value":"pickup"} nanti
+    - nak [ambil kat kedai]{"entity":"order_type","value":"pickup"} lah
+    - [self pickup]{"entity":"order_type","value":"pickup"} je lah
+    - [deliver]{"entity":"order_type","value":"delivery"} it to my house
+    - please have it [delivered]{"entity":"order_type","value":"delivery"} to my home
+    - [send it to]{"entity":"order_type","value":"delivery"} my house please
+    - [hantar]{"entity":"order_type","value":"delivery"} ke rumah saya
+    - tolong [hantarkan]{"entity":"order_type","value":"delivery"} makanan ke rumah
+    - saya nak [penghantaran]{"entity":"order_type","value":"delivery"}
+    - [delivery](order_type) lah boss
+    - boleh [deliver]{"entity":"order_type","value":"delivery"} ke rumah saya please
+    - [pickup](order_type) or [delivery](order_type)
+    - [ambil sendiri]{"entity":"order_type","value":"pickup"} atau [hantar]{"entity":"order_type","value":"delivery"}
+    - maybe [delivery](order_type)
+    - belum pasti nak [pickup](order_type) atau [delivery](order_type)
+    - send it to [Sepang](location)
+    - deliver to [Serdang](location)
+    - my location is [Putrajaya](location)
+    - I am in [Cyberjaya](location)
+    - [Bangi](location)
+
+- intent: out_of_scope
+  examples: |
+    - what is the weather today
+    - can you play music
+    - tell me a joke
+    - who is the prime minister
+    - book me a flight
+    - help me with my homework
+    - what is artificial intelligence
+    - recommend a movie
+    - what time is it
+    - can you translate this
+    - find me a hotel
+    - who created the internet
+
+
+- lookup: food_item
+  examples: |
+    - nasi lemak
+    - nasi lemak ayam
+    - roti canai
+    - roti telur
+    - mee goreng mamak
+    - maggi goreng
+    - nasi goreng
+    - nasi goreng kampung
+    - nasi goreng ayam
+    - nasi kandar ayam
+    - nasi lemak biasa
+    - roti kosong
+    - mee goreng
+    - mi goreng
+    - fried rice
+    - chicken fried rice
+    - kampung fried rice
+
+- lookup: drink_item
+  examples: |
+    - teh tarik
+    - teh ais
+    - milo ais
+    - kopi o
+    - sirap bandung
+    - limau ais
+    - teh o ais
+    - air kosong
+    - iced tea
+    - iced milo
+    - plain water
+
+
+- lookup: location
+  examples: |
+    - Sepang
+    - Serdang
+    - Putrajaya
+    - Cyberjaya
+    - Bangi
+    - Kajangwh
+    - Puchong
+    - Dengkil
+    - Salak Tinggi
+
+- regex: quantity
+  examples: |
+    - \b\d+\b
+    - \b(one|two|three|four|five|six|seven|eight|nine|ten)\b
+    - \b(satu|dua|tiga|empat|lima)\b
+
+- synonym: mild
+  examples: |
+    - less spicy
+    - a little spicy
+    - kurang pedas
+    - pedas sikit
+
+- synonym: normal
+  examples: |
+    - biasa
+    - biasa sahaja
+    - biasa je
+    - macam biasa
+    - seperti biasa
+    - normal sahaja
+
+- synonym: pickup
+  examples: |
+    - self-pickup
+    - self pickup
+    - takeaway
+    - take away
+    - pick up
+    - collect
+    - collecting
+    - collection
+    - ambil sendiri
+    - datang ambil
+    - ambil kat kedai
+
+- synonym: delivery
+  examples: |
+    - deliver
+    - delivered
+    - send it to
+    - hantar
+    - hantarkan
+    - penghantaran
+
+- synonym: less sugar
+  examples: |
+    - kurang manis
+    - less sweet
+    - reduced sugar
+
+- synonym: no spicy
+  examples: |
+    - not spicy
+    - tak pedas
+    - non spicy
+    - tak nak pedas langsung
+    - tak mahu pedas langsung
+    - tak nak pedas
+    - tak mahu pedas
+    - jangan pedas
+    - tak pedas langsung
+    - tanpa pedas
+
+- synonym: extra spicy
+  examples: |
+    - very spicy
+    - pedas sangat
+    - more spicy
+    - extra pedas
+    - pedas lebih sikit
+    - lebih pedas sikit
+    - lebih pedas
+    - pedas lebih
+
+- synonym: no sugar
+  examples: |
+    - tanpa gula
+    - kosong
+    - sugar free
+
+
+- synonym: nasi goreng
+  examples: |
+    - fried rice
+    - nasi gorng
+    - nasi greng
+
+- synonym: nasi goreng ayam
+  examples: |
+    - chicken fried rice
+
+- synonym: nasi goreng kampung
+  examples: |
+    - kampung fried rice
+
+- synonym: nasi lemak
+  examples: |
+    - nasi lemak biasa
+    - nasi lemakkk
+
+- synonym: roti canai
+  examples: |
+    - roti kosong
+    - roti cnai
+
+- synonym: mee goreng mamak
+  examples: |
+    - mee goreng
+    - mi goreng
+    - mee gorng mamak
+
+- synonym: teh tarik
+  examples: |
+    - teh trk
+
+- synonym: milo ais
+  examples: |
+    - iced milo
+    - mlo ais
+
+- synonym: air kosong
+  examples: |
+    - plain water
+
+- synonym: teh ais
+  examples: |
+    - iced tea

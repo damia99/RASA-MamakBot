@@ -1,0 +1,521 @@
+
+version: "3.1"
+
+rules:
+
+# ==========================================
+# BASIC CONVERSATION
+# ==========================================
+
+- rule: Respond to greeting
+  condition:
+    - active_loop: null
+  steps:
+    - intent: greet
+    - action: utter_greet
+
+- rule: Respond to goodbye
+  condition:
+    - active_loop: null
+  steps:
+    - intent: goodbye
+    - action: utter_goodbye
+
+- rule: Handle unrelated questions
+  condition:
+    - active_loop: null
+  steps:
+    - intent: out_of_scope
+    - action: utter_out_of_scope
+
+- rule: Handle fallback outside forms
+  condition:
+    - active_loop: null
+  steps:
+    - intent: nlu_fallback
+    - action: utter_default
+
+
+# ==========================================
+# MENU AND GENERAL INQUIRIES
+# ==========================================
+
+- rule: Display menu
+  condition:
+    - active_loop: null
+  steps:
+    - intent: view_menu
+    - action: action_show_menu
+
+- rule: Check menu price
+  condition:
+    - active_loop: null
+  steps:
+    - intent: check_price
+    - action: action_check_price
+
+- rule: Check delivery information
+  condition:
+    - active_loop: null
+  steps:
+    - intent: check_delivery
+    - action: action_estimate_delivery
+
+- rule: Display shopping cart
+  condition:
+    - active_loop: null
+  steps:
+    - intent: check_order
+    - action: action_show_cart
+
+
+# ==========================================
+# START ITEM ORDER FORM
+# ==========================================
+
+- rule: Order food
+  condition:
+    - active_loop: null
+  steps:
+    - intent: order_food
+    - action: action_prepare_item
+    - action: item_order_form
+    - active_loop: item_order_form
+
+- rule: Order beverage
+  condition:
+    - active_loop: null
+  steps:
+    - intent: order_drink
+    - action: action_prepare_item
+    - action: item_order_form
+    - active_loop: item_order_form
+
+- rule: Order food and beverage
+  condition:
+    - active_loop: null
+  steps:
+    - intent: order_food_and_drink
+    - action: action_prepare_item
+    - action: item_order_form
+    - active_loop: item_order_form
+
+- rule: Add another item
+  condition:
+    - active_loop: null
+  steps:
+    - intent: add_item
+    - action: action_prepare_item
+    - action: item_order_form
+    - active_loop: item_order_form
+
+
+# ==========================================
+# COMPLETE ITEM COLLECTION
+# ==========================================
+
+- rule: Submit completed item
+  condition:
+    - active_loop: item_order_form
+  steps:
+    - action: item_order_form
+    - active_loop: null
+    - slot_was_set:
+        - requested_slot: null
+    - action: action_add_to_cart
+    - action: action_process_pending_items
+  wait_for_user_input: false
+
+
+# ==========================================
+# ADD ITEMS DURING ACTIVE FORM
+# ==========================================
+
+- rule: Queue additional item during ordering
+  condition:
+    - active_loop: item_order_form
+  steps:
+    - intent: add_item
+    - action: action_queue_items
+    - action: item_order_form
+    - active_loop: item_order_form
+
+- rule: Queue additional food during ordering
+  condition:
+    - active_loop: item_order_form
+  steps:
+    - intent: order_food
+    - action: action_queue_items
+    - action: item_order_form
+    - active_loop: item_order_form
+
+- rule: Queue additional beverage during ordering
+  condition:
+    - active_loop: item_order_form
+  steps:
+    - intent: order_drink
+    - action: action_queue_items
+    - action: item_order_form
+    - active_loop: item_order_form
+
+- rule: Queue combined order during ordering
+  condition:
+    - active_loop: item_order_form
+  steps:
+    - intent: order_food_and_drink
+    - action: action_queue_items
+    - action: item_order_form
+    - active_loop: item_order_form
+
+
+# ==========================================
+# SHOPPING CART MANAGEMENT
+# ==========================================
+
+- rule: Remove item from shopping cart
+  condition:
+    - active_loop: null
+  steps:
+    - intent: remove_item
+    - action: action_remove_item
+
+- rule: Customize existing cart item
+  condition:
+    - active_loop: null
+  steps:
+    - intent: customize_order
+    - action: action_update_customization
+
+- rule: Customize cart or current item during item collection
+  condition:
+    - active_loop: item_order_form
+  steps:
+    - intent: customize_order
+    - action: action_update_customization
+    - action: item_order_form
+    - active_loop: item_order_form
+
+
+# ==========================================
+# START CHECKOUT
+# ==========================================
+
+- rule: Start checkout
+  condition:
+    - active_loop: null
+  steps:
+    - intent: finish_order
+    - action: action_prepare_checkout
+    - action: checkout_form
+    - active_loop: checkout_form
+
+- rule: Checkout when no more items are needed
+  condition:
+    - active_loop: null
+    - slot_was_set:
+        - awaiting_more_items: true
+        - awaiting_confirmation: false
+  steps:
+    - intent: deny
+    - action: action_prepare_checkout
+    - action: checkout_form
+    - active_loop: checkout_form
+
+- rule: Customer wants more items
+  condition:
+    - active_loop: null
+    - slot_was_set:
+        - awaiting_more_items: true
+        - awaiting_confirmation: false
+  steps:
+    - intent: affirm
+    - action: utter_ask_current_item
+
+
+# ==========================================
+# COMPLETE CHECKOUT
+# ==========================================
+
+- rule: Submit checkout form
+  condition:
+    - active_loop: checkout_form
+  steps:
+    - action: checkout_form
+    - active_loop: null
+    - slot_was_set:
+        - requested_slot: null
+    - action: action_calculate_total
+    - slot_was_set:
+        - awaiting_confirmation: true
+    - action: utter_ask_confirmation
+
+
+# ==========================================
+# ORDER CONFIRMATION
+# ==========================================
+
+- rule: Confirm final order
+  condition:
+    - active_loop: null
+    - slot_was_set:
+        - awaiting_confirmation: true
+  steps:
+    - intent: affirm
+    - action: action_confirm_order
+    - slot_was_set:
+        - awaiting_confirmation: false
+        - awaiting_more_items: false
+
+- rule: Reject final confirmation
+  condition:
+    - active_loop: null
+    - slot_was_set:
+        - awaiting_confirmation: true
+  steps:
+    - intent: deny
+    - action: action_reject_confirmation
+    - slot_was_set:
+        - awaiting_confirmation: false
+        - awaiting_more_items: true
+
+
+# ==========================================
+# GENERAL AFFIRMATIVE AND NEGATIVE RESPONSES
+# ==========================================
+
+- rule: General affirmative response
+  condition:
+    - active_loop: null
+    - slot_was_set:
+        - awaiting_confirmation: false
+        - awaiting_more_items: false
+  steps:
+    - intent: affirm
+    - action: utter_affirm
+
+- rule: General negative response
+  condition:
+    - active_loop: null
+    - slot_was_set:
+        - awaiting_confirmation: false
+        - awaiting_more_items: false
+  steps:
+    - intent: deny
+    - action: utter_deny
+
+
+# ==========================================
+# ORDER CANCELLATION
+# ==========================================
+
+- rule: Cancel order outside forms
+  condition:
+    - active_loop: null
+  steps:
+    - intent: cancel_order
+    - action: action_cancel_order
+    - slot_was_set:
+        - awaiting_confirmation: false
+        - awaiting_more_items: false
+
+- rule: Cancel during item collection
+  condition:
+    - active_loop: item_order_form
+  steps:
+    - intent: cancel_order
+    - action: action_deactivate_loop
+    - active_loop: null
+    - slot_was_set:
+        - requested_slot: null
+    - action: action_cancel_order
+    - slot_was_set:
+        - awaiting_confirmation: false
+        - awaiting_more_items: false
+
+- rule: Cancel during checkout
+  condition:
+    - active_loop: checkout_form
+  steps:
+    - intent: cancel_order
+    - action: action_deactivate_loop
+    - active_loop: null
+    - slot_was_set:
+        - requested_slot: null
+    - action: action_cancel_order
+    - slot_was_set:
+        - awaiting_confirmation: false
+        - awaiting_more_items: false
+
+
+# ==========================================
+# ITEM FORM INTERRUPTIONS
+# ==========================================
+
+- rule: Finish current item before checkout
+  condition:
+    - active_loop: item_order_form
+  steps:
+    - intent: finish_order
+    - action: utter_finish_current_item
+    - action: item_order_form
+    - active_loop: item_order_form
+
+- rule: Check price during item collection
+  condition:
+    - active_loop: item_order_form
+  steps:
+    - intent: check_price
+    - action: action_check_price
+    - action: item_order_form
+    - active_loop: item_order_form
+
+- rule: View menu during item collection
+  condition:
+    - active_loop: item_order_form
+  steps:
+    - intent: view_menu
+    - action: action_show_menu
+    - action: item_order_form
+    - active_loop: item_order_form
+
+- rule: View cart during item collection
+  condition:
+    - active_loop: item_order_form
+  steps:
+    - intent: check_order
+    - action: action_show_cart
+    - action: item_order_form
+    - active_loop: item_order_form
+
+- rule: Remove item during item collection
+  condition:
+    - active_loop: item_order_form
+  steps:
+    - intent: remove_item
+    - action: action_remove_item
+    - action: item_order_form
+    - active_loop: item_order_form
+
+- rule: Check delivery during item collection
+  condition:
+    - active_loop: item_order_form
+  steps:
+    - intent: check_delivery
+    - action: action_estimate_delivery
+    - action: item_order_form
+    - active_loop: item_order_form
+
+- rule: Handle unrelated question during item collection
+  condition:
+    - active_loop: item_order_form
+  steps:
+    - intent: out_of_scope
+    - action: utter_out_of_scope
+    - action: item_order_form
+    - active_loop: item_order_form
+
+- rule: Handle fallback during item collection
+  condition:
+    - active_loop: item_order_form
+  steps:
+    - intent: nlu_fallback
+    - action: utter_default
+    - action: item_order_form
+    - active_loop: item_order_form
+
+
+# ==========================================
+# CHECKOUT FORM INTERRUPTIONS
+# ==========================================
+
+- rule: Add item during checkout and resume later
+  condition:
+    - active_loop: checkout_form
+  steps:
+    - intent: add_item
+    - action: action_pause_checkout
+    - action: action_deactivate_loop
+    - active_loop: null
+    - slot_was_set:
+        - requested_slot: null
+    - action: action_prepare_item
+    - action: item_order_form
+    - active_loop: item_order_form
+
+- rule: Add food during checkout and resume later
+  condition:
+    - active_loop: checkout_form
+  steps:
+    - intent: order_food
+    - action: action_pause_checkout
+    - action: action_deactivate_loop
+    - active_loop: null
+    - slot_was_set:
+        - requested_slot: null
+    - action: action_prepare_item
+    - action: item_order_form
+    - active_loop: item_order_form
+
+- rule: Add drink during checkout and resume later
+  condition:
+    - active_loop: checkout_form
+  steps:
+    - intent: order_drink
+    - action: action_pause_checkout
+    - action: action_deactivate_loop
+    - active_loop: null
+    - slot_was_set:
+        - requested_slot: null
+    - action: action_prepare_item
+    - action: item_order_form
+    - active_loop: item_order_form
+
+- rule: Add combined order during checkout and resume later
+  condition:
+    - active_loop: checkout_form
+  steps:
+    - intent: order_food_and_drink
+    - action: action_pause_checkout
+    - action: action_deactivate_loop
+    - active_loop: null
+    - slot_was_set:
+        - requested_slot: null
+    - action: action_prepare_item
+    - action: item_order_form
+    - active_loop: item_order_form
+
+- rule: Check delivery during checkout
+  condition:
+    - active_loop: checkout_form
+  steps:
+    - intent: check_delivery
+    - action: action_estimate_delivery
+    - action: checkout_form
+    - active_loop: checkout_form
+
+- rule: View cart during checkout
+  condition:
+    - active_loop: checkout_form
+  steps:
+    - intent: check_order
+    - action: action_show_cart
+    - action: checkout_form
+    - active_loop: checkout_form
+
+- rule: Check price during checkout
+  condition:
+    - active_loop: checkout_form
+  steps:
+    - intent: check_price
+    - action: action_check_price
+    - action: checkout_form
+    - active_loop: checkout_form
+
+- rule: View menu during checkout
+  condition:
+    - active_loop: checkout_form
+  steps:
+    - intent: view_menu
+    - action: action_show_menu
+    - action: checkout_form
+    - active_loop: checkout_form

@@ -1,0 +1,255 @@
+
+version: "3.1"
+
+intents:
+  - greet
+  - goodbye
+  - affirm
+  - deny
+  - view_menu
+  - order_food
+  - order_drink
+  - order_food_and_drink
+  - customize_order
+  - check_price
+  - check_delivery
+  - check_order
+  - cancel_order
+  - inform
+  - out_of_scope
+  - nlu_fallback
+  - add_item
+  - remove_item
+  - finish_order
+
+entities:
+  - food_item
+  - drink_item
+  - quantity
+  - drink_quantity
+  - spice_level
+  - sugar_level
+  - order_type
+  - location
+
+slots:
+
+  # ==============================
+  # SHOPPING CART
+  # ==============================
+
+  cart:
+    type: list
+    initial_value: []
+    influence_conversation: false
+    mappings:
+      - type: custom
+
+  pending_items:
+    type: list
+    initial_value: []
+    influence_conversation: false
+    mappings:
+      - type: custom
+
+  # ==============================
+  # CURRENT ITEM
+  # ==============================
+
+  current_item:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: custom
+
+  current_category:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: custom
+
+  current_quantity:
+    type: float
+    influence_conversation: false
+    mappings:
+      - type: custom
+
+  current_customization:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: custom
+
+  # ==============================
+  # CHECKOUT INFORMATION
+  # ==============================
+
+  order_type:
+    type: categorical
+    values:
+      - delivery
+      - pickup
+    influence_conversation: false
+    mappings:
+      - type: custom
+
+  location:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: custom
+
+  total_price:
+    type: float
+    influence_conversation: false
+    mappings:
+      - type: custom
+
+  # ==============================
+  # CONVERSATION STATUS
+  # ==============================
+
+  awaiting_confirmation:
+    type: bool
+    initial_value: false
+    influence_conversation: true
+    mappings:
+      - type: custom
+
+  awaiting_more_items:
+    type: bool
+    initial_value: false
+    influence_conversation: true
+    mappings:
+      - type: custom
+
+  resume_checkout:
+    type: bool
+    initial_value: false
+    influence_conversation: false
+    mappings:
+      - type: custom
+
+# ==============================
+# FORMS
+# ==============================
+
+forms:
+
+  item_order_form:
+    required_slots:
+      - current_item
+      - current_quantity
+      - current_customization
+
+  checkout_form:
+    required_slots:
+      - order_type
+      - location
+
+# ==============================
+# CHATBOT RESPONSES
+# ==============================
+
+responses:
+
+  utter_greet:
+    - text: "Welcome to MamakBot! You can view our menu, place an order or check food prices. What would you like today?"
+
+  utter_goodbye:
+    - text: "Thank you for visiting MamakBot. Have a great day!"
+
+  utter_ask_current_item:
+    - text: "What food or beverage would you like to order?"
+
+  utter_ask_current_quantity:
+    - text: "How many would you like for {current_item}?"
+
+  utter_ask_current_customization:
+    - text: "Would you like any customization, or should I keep it normal?"
+
+  utter_ask_more_items:
+    - text: "Would you like to add anything else? You can add another item or say 'checkout' when you are ready."
+
+  utter_finish_current_item:
+    - text: "Please complete the missing details for your current item before checkout. Sila lengkapkan maklumat item ini dahulu."
+
+  utter_ask_order_type:
+    - text: "Would you prefer delivery or self-pickup?"
+
+  utter_ask_location:
+    - text: "Please provide your full delivery address, including house number, street name and residential area."
+
+  utter_ask_confirmation:
+    - text: "Would you like to confirm your order?"
+
+  utter_order_confirmed:
+    - text: "Your simulated order has been confirmed successfully. Thank you for ordering with MamakBot!"
+
+  utter_order_cancelled:
+    - text: "Your order has been cancelled and your cart has been cleared."
+
+  utter_order_not_confirmed:
+    - text: "Your order has not been confirmed. You can add, remove or customize your items before proceeding to checkout again."
+
+  utter_empty_cart:
+    - text: "Your shopping cart is currently empty. What would you like to order?"
+
+  utter_invalid_quantity:
+    - text: "Please enter a valid whole number between 1 and 100."
+
+  utter_invalid_item:
+    - text: "Sorry, I could not identify that menu item. Please choose an item from our menu."
+
+  utter_invalid_customization:
+    - text: "Sorry, I did not understand your customization preference. You can also choose normal."
+
+  utter_invalid_order_type:
+    - text: "Please choose either delivery or self-pickup."
+
+  utter_invalid_location:
+    - text: "Please enter a valid delivery address."
+
+  utter_out_of_scope:
+    - text: "Sorry, I can only assist with food orders, menu prices, customization and delivery information."
+
+  utter_default:
+    - text: "Sorry, I did not quite understand that. Could you please rephrase?"
+
+  utter_affirm:
+    - text: "Alright! How else can I assist you?"
+
+  utter_deny:
+    - text: "No problem. Let me know if you need anything else."
+
+  utter_no_active_order:
+    - text: "You do not have an active order. Would you like to start one?"
+
+# ==============================
+# CUSTOM ACTIONS
+# ==============================
+
+actions:
+  - action_show_menu
+  - action_check_price
+  - action_prepare_item
+  - action_queue_items
+  - action_add_to_cart
+  - action_process_pending_items
+  - action_remove_item
+  - action_show_cart
+  - action_update_customization
+  - action_prepare_checkout
+  - action_pause_checkout
+  - action_calculate_total
+  - action_estimate_delivery
+  - action_confirm_order
+  - action_reject_confirmation
+  - action_cancel_order
+  - action_ask_item_order_form_current_customization
+  - validate_item_order_form
+  - validate_checkout_form
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: false

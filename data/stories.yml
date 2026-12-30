@@ -1,0 +1,240 @@
+
+version: "3.1"
+
+stories:
+
+# ==========================================
+# STORY 1: SINGLE FOOD ORDER
+# ==========================================
+
+- story: successful single food order
+  steps:
+    - intent: greet
+    - action: utter_greet
+    - intent: order_food
+    - action: action_prepare_item
+    - action: item_order_form
+    - active_loop: item_order_form
+    - active_loop: null
+    - slot_was_set:
+        - requested_slot: null
+    - action: action_add_to_cart
+    - action: action_process_pending_items
+
+
+# ==========================================
+# STORY 2: SINGLE DRINK ORDER
+# ==========================================
+
+- story: successful drink order
+  steps:
+    - intent: greet
+    - action: utter_greet
+    - intent: view_menu
+    - action: action_show_menu
+    - intent: order_drink
+    - action: action_prepare_item
+    - action: item_order_form
+    - active_loop: item_order_form
+    - active_loop: null
+    - slot_was_set:
+        - requested_slot: null
+    - action: action_add_to_cart
+    - action: action_process_pending_items
+
+
+# ==========================================
+# STORY 3: COMBINED FOOD AND DRINK ORDER
+# ==========================================
+
+- story: combined food and drink order
+  steps:
+    - intent: order_food_and_drink
+    - action: action_prepare_item
+    - action: item_order_form
+    - active_loop: item_order_form
+    - active_loop: null
+    - slot_was_set:
+        - requested_slot: null
+    - action: action_add_to_cart
+    - action: action_process_pending_items
+
+
+# ==========================================
+# STORY 4: ADD ITEM DURING ACTIVE FORM
+# ==========================================
+
+- story: queue additional item during ordering
+  steps:
+    - intent: order_food
+    - action: action_prepare_item
+    - action: item_order_form
+    - active_loop: item_order_form
+    - intent: add_item
+    - action: action_queue_items
+    - action: item_order_form
+    - active_loop: item_order_form
+    - active_loop: null
+    - slot_was_set:
+        - requested_slot: null
+    - action: action_add_to_cart
+    - action: action_process_pending_items
+
+
+# ==========================================
+# STORY 5: PRICE INQUIRY INTERRUPTION
+# ==========================================
+
+- story: check price during item collection
+  steps:
+    - intent: order_food
+    - action: action_prepare_item
+    - action: item_order_form
+    - active_loop: item_order_form
+    - intent: check_price
+    - action: action_check_price
+    - action: item_order_form
+    - active_loop: item_order_form
+    - active_loop: null
+    - slot_was_set:
+        - requested_slot: null
+    - action: action_add_to_cart
+    - action: action_process_pending_items
+
+
+# ==========================================
+# STORY 6: REMOVE ITEM FROM CART
+# ==========================================
+
+- story: review and remove cart item
+  steps:
+    - intent: check_order
+    - action: action_show_cart
+    - intent: remove_item
+    - action: action_remove_item
+    - intent: check_order
+    - action: action_show_cart
+
+
+# ==========================================
+# STORY 7: SUCCESSFUL CHECKOUT
+# ==========================================
+
+- story: successful checkout and confirmation
+  steps:
+    - intent: finish_order
+    - action: action_prepare_checkout
+    - action: checkout_form
+    - active_loop: checkout_form
+    - active_loop: null
+    - slot_was_set:
+        - requested_slot: null
+    - action: action_calculate_total
+    - slot_was_set:
+        - awaiting_confirmation: true
+    - action: utter_ask_confirmation
+    - intent: affirm
+    - action: action_confirm_order
+    - slot_was_set:
+        - awaiting_confirmation: false
+        - awaiting_more_items: false
+
+
+# ==========================================
+# STORY 8: REJECT ORDER CONFIRMATION
+# ==========================================
+
+- story: reject confirmation and review cart
+  steps:
+    - intent: finish_order
+    - action: action_prepare_checkout
+    - action: checkout_form
+    - active_loop: checkout_form
+    - active_loop: null
+    - slot_was_set:
+        - requested_slot: null
+    - action: action_calculate_total
+    - slot_was_set:
+        - awaiting_confirmation: true
+    - action: utter_ask_confirmation
+    - intent: deny
+    - action: action_reject_confirmation
+    - slot_was_set:
+        - awaiting_confirmation: false
+        - awaiting_more_items: true
+    - intent: check_order
+    - action: action_show_cart
+
+
+# ==========================================
+# STORY 9: CANCEL DURING ITEM COLLECTION
+# ==========================================
+
+- story: cancel active item order
+  steps:
+    - intent: order_food
+    - action: action_prepare_item
+    - action: item_order_form
+    - active_loop: item_order_form
+    - intent: cancel_order
+    - action: action_deactivate_loop
+    - active_loop: null
+    - slot_was_set:
+        - requested_slot: null
+    - action: action_cancel_order
+    - slot_was_set:
+        - awaiting_confirmation: false
+        - awaiting_more_items: false
+
+
+# ==========================================
+# STORY 10: CANCEL DURING CHECKOUT
+# ==========================================
+
+- story: cancel during checkout
+  steps:
+    - intent: finish_order
+    - action: action_prepare_checkout
+    - action: checkout_form
+    - active_loop: checkout_form
+    - intent: cancel_order
+    - action: action_deactivate_loop
+    - active_loop: null
+    - slot_was_set:
+        - requested_slot: null
+    - action: action_cancel_order
+    - slot_was_set:
+        - awaiting_confirmation: false
+        - awaiting_more_items: false
+
+
+# ==========================================
+# STORY 11: UNRELATED QUESTION
+# ==========================================
+
+- story: unrelated question during ordering
+  steps:
+    - intent: order_food
+    - action: action_prepare_item
+    - action: item_order_form
+    - active_loop: item_order_form
+    - intent: out_of_scope
+    - action: utter_out_of_scope
+    - action: item_order_form
+    - active_loop: item_order_form
+
+
+# ==========================================
+# STORY 12: FALLBACK DURING ORDERING
+# ==========================================
+
+- story: recover from unclear ordering input
+  steps:
+    - intent: order_drink
+    - action: action_prepare_item
+    - action: item_order_form
+    - active_loop: item_order_form
+    - intent: nlu_fallback
+    - action: utter_default
+    - action: item_order_form
+    - active_loop: item_order_form
