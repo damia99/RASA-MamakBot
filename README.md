@@ -4,7 +4,7 @@
 
 | Information | Details |
 |---|---|
-| Project Name | MamakBot V2 |
+| Project Name | MamakBot |
 | Course | CSM5604 – Conversational Artificial Intelligence |
 | Assignment | Mini Project 1 |
 | University | Universiti Putra Malaysia (UPM) |
